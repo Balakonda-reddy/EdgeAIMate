@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# Logs and model files
+*.log
+*.gguf
+*.safetensors
+*.bin
+models/
