@@ -52,8 +52,10 @@ EdgeAIMate/
 │   ├── base.py                  # ModelProvider interface and error types
 │   └── ollama_provider.py       # Ollama HTTP client (health, list models, streaming chat)
 ├── tests/test_ollama_provider.py  # mocked-HTTP tests, no live Ollama needed
+├── docs/demo.gif                # demo shown at the top of this README
 ├── .env.example
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -137,7 +139,7 @@ Not tested: a real read timeout, stopping the Ollama service while the app runs,
 | "Model ... is not installed" | `ollama pull <model>` and make sure `OLLAMA_MODEL` matches `ollama list` |
 | "did not respond in time" | Raise `REQUEST_TIMEOUT_SECONDS` or use a smaller model |
 | Port 8501 in use | `ss -ltn \| grep 8501`, stop the other process or use another `--server.port` |
-| `ensure pip is not available` | `sudo apt install python3-venv python3-pip` |
+| `ensurepip is not available` | `sudo apt install python3-venv python3-pip` |
 
 ## Limitations (CPU-only, 2 vCPU, 8 GiB RAM)
 
@@ -151,12 +153,16 @@ Not tested: a real read timeout, stopping the Ollama service while the app runs,
 
 ## Upcoming improvements
 
-EdgeAIMate is being grown from a personal project into a product-level tool. Planned for the next versions (none of these are in the current release):
+EdgeAIMate is being taken from a personal project toward production level. The next versions focus on the **operations side** (how the app is packaged, deployed, scaled and run) rather than on new app features. None of these are in the current release:
 
+**Platform and operations (priority)**
 - [ ] **Docker:** containerize the app and run Ollama as a separate service with Docker Compose, so setup is one command.
-- [ ] **React UI:** replace the Streamlit front end with a React app for a richer, more polished interface. The backend provider interface stays the same.
-- [ ] **Kubernetes:** run the app on Kubernetes so it can scale to handle more traffic.
-- [ ] **vLLM:** add vLLM as an optimized inference backend behind the existing provider interface.
+- [ ] **Kubernetes:** deploy and scale the app on Kubernetes to handle more traffic.
+- [ ] **vLLM:** serve models with vLLM as an optimized inference backend, behind the existing provider interface.
+- [ ] **Production readiness:** the supporting pieces needed to run it reliably, such as health checks, resource limits, monitoring and deployment automation. Details to be decided as the work progresses.
+
+**App features (later)**
+- [ ] **UI:** a richer front end, for example with React.
 - [ ] **Saved history:** keep conversations across page refreshes.
 
 Plans may change. Progress is tracked in this list and in the repository's issues.
