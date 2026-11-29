@@ -23,7 +23,6 @@ SYSTEM_PROMPTS = {
 }
 AUTO = "Auto"
 THINKING_LEVELS = ["Low", "Medium", "High"]
-WELCOME = "Use **Chat** for questions and everyday queries, and **Code** for programming help."
 
 # Layout tweaks: full-width mode toggle, and model/thinking selectors drawn inside
 # the message box (the input is made taller and the selector row is pulled up into it).
@@ -126,8 +125,6 @@ with st.sidebar:
 chat = st.session_state.chats[st.session_state.current]
 st.title("Meet EdgeAIMate 👋")
 st.caption("Your private AI agent. It runs entirely on your own machine, with no cloud and no data leaving.")
-if not chat["messages"]:
-    st.markdown(f"##### {WELCOME}")
 
 for message in chat["messages"]:
     with st.chat_message(message["role"]):

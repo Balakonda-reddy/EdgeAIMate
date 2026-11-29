@@ -4,7 +4,10 @@
 
 EdgeAIMate is a chat and code assistant built with Streamlit and [Ollama](https://ollama.com). The model runs locally, so your prompts are not sent to a cloud AI service. It needs no GPU: it is built and tested on a 2 vCPU, 8 GiB RAM, CPU-only Linux server using small quantized models.
 
-> Status: early release. EdgeAIMate is a chat assistant with a Code mode. It does not read your files, run code or edit projects.
+> Status: early release (v0.1). EdgeAIMate is a chat assistant with a Code mode. It does not read your files, run code or edit projects.
+
+<!-- TODO: replace the placeholder below with the real demo GIF, e.g. ![EdgeAIMate demo](docs/demo.gif) -->
+![EdgeAIMate demo (placeholder, real GIF coming soon)](docs/demo-placeholder.svg)
 
 ## Why EdgeAIMate
 
@@ -135,7 +138,7 @@ Not tested: a real read timeout, stopping the Ollama service while the app runs,
 | "Model ... is not installed" | `ollama pull <model>` and make sure `OLLAMA_MODEL` matches `ollama list` |
 | "did not respond in time" | Raise `REQUEST_TIMEOUT_SECONDS` or use a smaller model |
 | Port 8501 in use | `ss -ltn \| grep 8501`, stop the other process or use another `--server.port` |
-| `ensurepip is not available` | `sudo apt install python3-venv python3-pip` |
+| `ensure pip is not available` | `sudo apt install python3-venv python3-pip` |
 
 ## Limitations (CPU-only, 2 vCPU, 8 GiB RAM)
 
@@ -147,6 +150,17 @@ Not tested: a real read timeout, stopping the Ollama service while the app runs,
 - Conversation history is kept in memory for the browser session only; nothing is saved to disk.
 - It is a chat assistant, not an autonomous coding agent: it cannot access files or run commands.
 
+## Upcoming improvements
+
+EdgeAIMate is being grown from a personal project into a product-level tool. Planned for the next versions (none of these are in the current release):
+
+- [ ] **Docker:** containerize the app and run Ollama as a separate service with Docker Compose, so setup is one command.
+- [ ] **React UI:** replace the Streamlit front end with a React app for a richer, more polished interface. The backend provider interface stays the same.
+- [ ] **Kubernetes:** run the app on Kubernetes so it can scale to handle more traffic.
+- [ ] **vLLM:** add vLLM as an optimized inference backend behind the existing provider interface.
+- [ ] **Saved history:** keep conversations across page refreshes.
+
+Plans may change. Progress is tracked in this list and in the repository's issues.
 
 ## License
 
