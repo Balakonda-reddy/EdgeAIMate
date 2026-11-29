@@ -6,8 +6,7 @@ EdgeAIMate is a chat and code assistant built with Streamlit and [Ollama](https:
 
 > Status: early release (v0.1). EdgeAIMate is a chat assistant with a Code mode. It does not read your files, run code or edit projects.
 
-<!-- TODO: replace the placeholder below with the real demo GIF, e.g. ![EdgeAIMate demo](docs/demo.gif) -->
-![EdgeAIMate demo (placeholder, real GIF coming soon)](docs/demo-placeholder.svg)
+![EdgeAIMate demo](docs/demo.gif)
 
 ## Why EdgeAIMate
 
